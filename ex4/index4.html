@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur de Temps</title>
+    <link rel="stylesheet" href="style4.css">
+    <script src="script4.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculateur de Somme de Temps</h1>
+        
+        <div class="time-group">
+            <h3>Entrer le premier temps :</h3>
+            <div class="input-row">
+                <div class="input-field">
+                    <label>Heure(s)</label>
+                    <input type="number" id="h1" min="0" value="0">
+                </div>
+                <div class="input-field">
+                    <label>Minute(s)</label>
+                    <input type="number" id="m1" min="0" value="0">
+                </div>
+                <div class="input-field">
+                    <label>Seconde(s)</label>
+                    <input type="number" id="s1" min="0" value="0">
+                </div>
+            </div>
+        </div>
+
+        <div class="time-group">
+            <h3>Entrer le Deuxieme temps :</h3>
+            <div class="input-row">
+                <div class="input-field">
+                    <label>Heure(s)</label>
+                    <input type="number" id="h2" min="0" value="0">
+                </div>
+                <div class="input-field">
+                    <label>Minute(s)</label>
+                    <input type="number" id="m2" min="0" value="0">
+                </div>
+                <div class="input-field">
+                    <label>Seconde(s)</label>
+                    <input type="number" id="s2" min="0" value="0">
+                </div>
+            </div>
+        </div>
+
+        <div class="time-group">
+            <h3>Entrer le troisieme temps :</h3>
+            <div class="input-row">
+                <div class="input-field">
+                    <label>Heure(s)</label>
+                    <input type="number" id="h3" min="0" value="0">
+                </div>
+                <div class="input-field">
+                    <label>Minute(s)</label>
+                    <input type="number" id="m3" min="0" value="0">
+                </div>
+                <div class="input-field">
+                    <label>Seconde(s)</label>
+                    <input type="number" id="s3" min="0" value="0">
+                </div>
+            </div>
+        </div>
+
+        <div class="result-section">
+            <h3>Total des trois temps :</h3>
+            <div class="input-row">
+                <div class="input-field">
+                    <label>Jour(s)</label>
+                    <input type="number" id="jours" readonly style="background-color: #f8f9fa;">
+                </div>
+                <div class="input-field">
+                    <label>Heure(s)</label>
+                    <input type="number" id="heures" readonly style="background-color: #f8f9fa;">
+                </div>
+                <div class="input-field">
+                    <label>Minute(s)</label>
+                    <input type="number" id="minutes" readonly style="background-color: #f8f9fa;">
+                </div>
+                <div class="input-field">
+                    <label>Seconde(s)</label>
+                    <input type="number" id="secondes" readonly style="background-color: #f8f9fa;">
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button class="btn-calculate" onclick="calculerSomme()">Somme</button>
+            <button class="btn-clear" onclick="effacer()">Effacer</button>
+        </div>
+    </div>
+</body>
+</html>

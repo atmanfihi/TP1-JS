@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Tri de Tableau</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eaeef3;
+            padding: 40px;
+        }
+
+        .box {
+            background-color: white;
+            max-width: 420px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 48%;
+            padding: 10px;
+            margin-top: 12px;
+            border: none;
+            background-color: #3498db;
+            color: white;
+            font-size: 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        button.clear {
+            background-color: #e74c3c;
+        }
+
+        button.clear:hover {
+            background-color: #c0392b;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .result {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 4px;
+            background-color: #f4f8fb;
+            border-left: 4px solid #3498db;
+            display: none;
+        }
+
+        .result p {
+            margin: 6px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Tri de nombres</h2>
+
+    <input type="text" id="numbers" placeholder="Ex : 8, 3, 15, 2">
+    
+    <div class="buttons">
+        <button onclick="trierTableau()">Trier</button>
+        <button class="clear" onclick="effacer()">Effacer</button>
+    </div>
+
+    <div id="result" class="result">
+        <p><strong>Tableau original :</strong> <span id="original"></span></p>
+        <p><strong>Tableau trié :</strong> <span id="sorted"></span></p>
+    </div>
+</div>
+
+<script>
+    function trierTableau() {
+        const input = document.getElementById("numbers").value;
+
+        if (input === "") {
+            alert("Veuillez entrer des nombres !");
+            return;
+        }
+
+        const tableau = input.split(",").map(n => Number(n.trim()));
+
+        if (tableau.some(isNaN)) {
+            alert("Entrée invalide !");
+            return;
+        }
+
+        const tableauTrie = [...tableau].sort((a, b) => a - b);
+
+        document.getElementById("original").textContent = tableau;
+        document.getElementById("sorted").textContent = tableauTrie;
+        document.getElementById("result").style.display = "block";
+    }
+
+    function effacer() {
+        document.getElementById("numbers").value = "";
+        document.getElementById("result").style.display = "none";
+    }
+
+    // Lancer le tri avec la touche "Entrée"
+    document.getElementById("numbers").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+            trierTableau();
+        }
+    });
+</script>
+
+</body>
+</html>

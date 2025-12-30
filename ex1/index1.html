@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>QCM JavaScript</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: auto;
+    background: #f4f4f4;
+    padding: 20px;
+}
+.question {
+    background: white;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 6px;
+}
+.correct { background: #d4edda; }
+.incorrect { background: #f8d7da; }
+
+button {
+    padding: 10px 20px;
+    margin: 10px 5px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>QCM JavaScript</h1>
+
+<form id="qcm">
+
+<div class="question">
+<p>1. typeof null vaut :</p>
+<label><input type="radio" name="q1" value="a"> "null"</label><br>
+<label><input type="radio" name="q1" value="b"> "object"</label><br>
+<label><input type="radio" name="q1" value="c"> "undefined"</label>
+</div>
+
+<div class="question">
+<p>2. Declarer une constante :</p>
+<label><input type="radio" name="q2" value="a"> var</label><br>
+<label><input type="radio" name="q2" value="b"> let</label><br>
+<label><input type="radio" name="q2" value="c"> const</label>
+</div>
+
+<div class="question">
+<p>3. Ajouter un element a la fin d un tableau :</p>
+<label><input type="checkbox" name="q3" value="a"> push()</label><br>
+<label><input type="checkbox" name="q3" value="b"> pop()</label>
+</div>
+
+<div class="question">
+<p>4. Types primitifs en JavaScript :</p>
+<label><input type="checkbox" name="q4" value="a"> string</label><br>
+<label><input type="checkbox" name="q4" value="b"> number</label><br>
+<label><input type="checkbox" name="q4" value="c"> object</label><br>
+<label><input type="checkbox" name="q4" value="d"> boolean</label>
+</div>
+
+<div class="question">
+<p>5. === permet de :</p>
+<label><input type="radio" name="q5" value="a"> comparer valeurs seulement</label><br>
+<label><input type="radio" name="q5" value="b"> comparer types seulement</label><br>
+<label><input type="radio" name="q5" value="c"> comparer valeurs et types</label>
+</div>
+
+<div class="question">
+<p>6. Quelle boucle existe en JavaScript </p>
+<label><input type="checkbox" name="q6" value="a"> for</label><br>
+<label><input type="checkbox" name="q6" value="b"> while</label><br>
+<label><input type="checkbox" name="q6" value="c"> repeat</label>
+</div>
+
+<div class="question">
+<p>7. Comment ecrire un commentaire sur une ligne </p>
+<label><input type="radio" name="q7" value="a"> &lt;!-- commentaire --&gt;</label><br>
+<label><input type="radio" name="q7" value="b"> // commentaire</label><br>
+<label><input type="radio" name="q7" value="c"> ** commentaire **</label>
+</div>
+
+<div class="question">
+<p>8. Quel mot-cle permet de creer une fonction </p>
+<label><input type="radio" name="q8" value="a"> function</label><br>
+<label><input type="radio" name="q8" value="b"> def</label><br>
+<label><input type="radio" name="q8" value="c"> method</label>
+</div>
+
+</form>
+
+<button onclick="corriger()">Corriger</button>
+<button onclick="resetQCM()">Reinitialiser</button>
+
+<p id="score"></p>
+
+<script>
+const bonnesReponses = {
+    q1: ["b"],
+    q2: ["c"],
+    q3: ["a"],
+    q4: ["a","b","d"],
+    q5: ["c"],
+    q6: ["a","b"],
+    q7: ["b"],
+    q8: ["a"]
+};
+
+function corriger() {
+    let score = 0;
+    const questions = document.querySelectorAll(".question");
+
+    Object.keys(bonnesReponses).forEach((q, i) => {
+        const choix = [...document.querySelectorAll(`input[name="${q}"]:checked`)]
+                      .map(el => el.value);
+
+        if (JSON.stringify(choix.sort()) === JSON.stringify(bonnesReponses[q])) {
+            score++;
+            questions[i].className = "question correct";
+        } else {
+            questions[i].className = "question incorrect";
+        }
+    });
+
+    document.getElementById("score").textContent = `Score : ${score} / 8`;
+}
+
+function resetQCM() {
+    document.getElementById("qcm").reset();
+    document.querySelectorAll(".question").forEach(q => q.className = "question");
+    document.getElementById("score").textContent = "";
+}
+</script>
+
+</body>
+</html>
